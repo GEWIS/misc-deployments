@@ -1,5 +1,5 @@
 # Sensitive env (MQTT_URL, MQTT_USERNAME, MQTT_PASSWORD, optional DATABASE_URL) comes from
-# Secret gelift-tracker-secrets — use Sealed Secrets in deploy/kustomize (see secrets/README.md).
+# Secret gelift-tracker-secrets — use Sealed Secrets in overlays/k3s (see secrets/README.md).
 apiVersion: apps/v1
 kind: Deployment
 metadata:

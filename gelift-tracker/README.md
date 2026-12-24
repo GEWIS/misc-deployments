@@ -5,10 +5,10 @@ Shared **base**, environment **overlays**, and **secrets** with a Sealed Secrets
 ## Structure
 
 ```
-deploy/kustomize/
-├── base/                 # Namespace, PVC, Deployment, Service
+gelift-tracker/
+├── base/                 # PVC, Deployment, Service
 ├── overlays/
-│   └── k3s/              # Example cluster overlay (ingress + sealed secrets)
+│   └── k3s/              # Cluster overlay (ingress + sealed secrets)
 └── secrets/              # Secret templates & sealing (see secrets/README.md)
 ```
 
@@ -16,10 +16,10 @@ deploy/kustomize/
 
 ```bash
 # Preview manifests
-kubectl kustomize deploy/kustomize/overlays/k3s
+kubectl kustomize gelift-tracker/overlays/k3s
 
 # Apply
-kubectl apply -k deploy/kustomize/overlays/k3s
+kubectl apply -k gelift-tracker/overlays/k3s
 ```
 
 Requires [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets) installed on the cluster so `SealedSecret` resources are unsealed into `gelift-tracker-secrets`.
