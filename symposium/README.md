@@ -1,9 +1,9 @@
 # Kubernetes deployment
 
-Deployed by Flux on the GEWIS cluster from `overlays/production`, into the namespace `symposium-prod`, at `https://symposium.gewis.nl`. The structure follows `GEWIS/gelift-tracker`.
+Deployed by Flux on the GEWIS cluster from `GEWIS/misc-deployments/symposium/overlays/production`, into the namespace `symposium-prod`, at `https://symposium.gewis.nl`.
 
 ```
-deploy/kustomize/
+symposium/
 ├── base/                    Deployment (with a migration init container) and Service
 ├── overlays/production/     Route for symposium.gewis.nl, settings, sealed secrets
 └── secrets/                 Template and script for sealing the secrets
@@ -17,13 +17,13 @@ The image is `ghcr.io/ziinez/symposiumform`, built by `.github/workflows/contain
 2. **Seal the secrets** (campus Wi-Fi or eduVPN):
    ```bash
    brew install kubeseal
-   cd deploy/kustomize/secrets
+   cd symposium/secrets
    cp symposium-secrets.template.yaml symposium-secrets.yaml   # git-ignored; fill in every value
    ./seal.sh                                                   # writes overlays/production/sealed-secrets.yaml
    rm symposium-secrets.yaml
    ```
    Commit `overlays/production/sealed-secrets.yaml`. Only the cluster can decrypt it.
-3. **Register the app** in `GEWIS/k8s-apps` (a PR to the CBC): a `GitRepository` for this repo and a Flux `Kustomization` with `path: ./deploy/kustomize/overlays/production` and `targetNamespace: symposium-prod`.
+3. **Flux wiring** lives in `GEWIS/k8s-apps` (`misc/symposium/`): a `GitRepository` for `GEWIS/misc-deployments` and a Flux `Kustomization` with `path: ./symposium/overlays/production` and `targetNamespace: symposium-prod`.
 
 The overlay refers to `sealed-secrets.yaml`, so it does not build until step 2 is done.
 
@@ -43,5 +43,5 @@ Migrations run in the `migrate` init container before each new pod starts.
 ## Checking the manifests locally
 
 ```bash
-kubectl kustomize deploy/kustomize/overlays/production
+kubectl kustomize symposium/overlays/production
 ```

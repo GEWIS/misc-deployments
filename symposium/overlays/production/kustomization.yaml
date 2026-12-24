@@ -5,7 +5,7 @@ kind: Kustomization
 resources:
   - ../../base
   - ingressroute.yaml
-  # Created by deploy/kustomize/secrets/seal.sh, see deploy/kustomize/README.md.
+  # Created by secrets/seal.sh, see README.md.
   - sealed-secrets.yaml
 
 configMapGenerator:
